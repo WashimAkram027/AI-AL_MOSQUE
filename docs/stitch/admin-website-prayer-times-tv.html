@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MasjidOS — Website, Prayer Times &amp; Lobby TV Sync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald-green': '#14362D',
+        'deep-emerald-tv': '#0E2720',
+        'deep-emerald-tv-surface': '#15382E',
+        'warm-heritage-gold': '#B88746',
+        'soft-alabaster': '#F7F9F8',
+        'pure-white': '#FFFFFF',
+        'light-sage': '#D5E0DC',
+        'deep-charcoal': '#1D2926',
+        'soft-cream': '#FBF7F0',
+        'emerald-tint': '#EBF5F0',
+        'emerald-soft': '#2C4D43',
+        'gold-tint': '#F7EFE4',
+        'gold-dark': '#7F5619',
+        'apple-black': '#000000',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'alert-red': '#B91C1C',
+        'alert-red-tint': '#FEF2F2',
+        'alert-red-border': '#FECACA',
+        'light-primary': '#14362D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF5F0',
+        'light-on-primary-container': '#14362D',
+        'light-secondary': '#B88746',
+        'light-on-secondary': '#121E1B',
+        'light-secondary-container': '#FBF7F0',
+        'light-on-secondary-container': '#643F01',
+        'light-surface': '#F7F9F8',
+        'light-on-surface': '#1D2926',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1D2926',
+        'light-surface-muted': '#EEF2F0',
+        'light-on-surface-muted': '#3D4946',
+        'light-on-surface-variant': '#54615D',
+        'light-outline': '#D5E0DC',
+        'light-outline-subtle': '#E6ECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Left Emerald Sidebar (Website & Lobby TV Active) -->
+    <aside class="w-64 shrink-0 bg-light-primary text-light-on-primary p-gutter-md flex flex-col justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="w-8 h-8 rounded-md bg-deep-emerald-tv-surface border border-warm-heritage-gold flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-warm-heritage-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mosque</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-pure-white" data-design-text-token="title-md">MasjidOS</span>
+            <span class="font-label text-label-sm text-emerald-tint" data-design-text-token="label-sm">Masjid Al-Noor</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin OS Navigation" class="flex flex-col gap-1">
+          <a href="#operations-ai" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span>Operations AI</span>
+          </a>
+          <a href="#board-pulse" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>Board Pulse</span>
+          </a>
+          <a href="#households" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">family_restroom</span>
+            <span>Households &amp; Programs</span>
+          </a>
+          <a href="#finances" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span>Finances &amp; Pledges</span>
+          </a>
+          <a href="#web-tv" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-emerald-soft text-pure-white font-label text-label-md border-l-2 border-warm-heritage-gold" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md text-warm-heritage-gold" aria-hidden="true">tv</span>
+            <span>Website &amp; Lobby TV</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Node Indicator -->
+      <div class="px-3 py-2.5 rounded-md bg-deep-emerald-tv-surface border border-emerald-soft flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-tint shrink-0" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-emerald-tint" data-design-text-token="label-sm">In-House DB Synced</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg min-w-0">
+
+      <!-- Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Website, Prayer Times &amp; Lobby TV Sync
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-0.5" data-design-text-token="body-md">
+            Manage public schedules, wall displays, and incoming hall bookings from one source of truth.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-tint text-deep-emerald-green border border-light-outline">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Auto-Synced Across Web · Lobby TV #01 · 24/7 Concierge</span>
+        </span>
+      </header>
+
+      <!-- Top Row: Salah Schedule (Left) + Live Lobby TV & Website Preview (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Top Left Card: Single Source of Truth — Salah & Iqamah Schedule -->
+        <article class="lg:col-span-7 bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                Single Source of Truth — Salah &amp; Iqamah Schedule
+              </h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">DST Auto-Check ON</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-subtle">
+                    <th class="py-2 pr-3 font-label text-label-sm text-light-on-surface-variant uppercase">Prayer</th>
+                    <th class="py-2 px-3 font-label text-label-sm text-light-on-surface-variant uppercase">Adhan</th>
+                    <th class="py-2 pl-3 font-label text-label-sm text-light-on-surface-variant uppercase">Iqamah</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-subtle">
+                  <tr>
+                    <td class="py-2 pr-3 font-headline text-label-lg text-light-on-surface">Fajr</td>
+                    <td class="py-2 px-3"><input type="text" value="5:42 AM" aria-label="Fajr Adhan" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                    <td class="py-2 pl-3"><input type="text" value="6:00 AM" aria-label="Fajr Iqamah" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-headline text-label-lg text-light-on-surface">Dhuhr</td>
+                    <td class="py-2 px-3"><input type="text" value="12:35 PM" aria-label="Dhuhr Adhan" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                    <td class="py-2 pl-3"><input type="text" value="1:00 PM" aria-label="Dhuhr Iqamah" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-headline text-label-lg text-light-on-surface">Asr</td>
+                    <td class="py-2 px-3"><input type="text" value="3:48 PM" aria-label="Asr Adhan" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                    <td class="py-2 pl-3"><input type="text" value="4:15 PM" aria-label="Asr Iqamah" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                  </tr>
+                  <tr class="bg-emerald-tint">
+                    <td class="py-2.5 pr-3 pl-2 font-headline text-label-lg text-deep-emerald-green">Maghrib</td>
+                    <td class="py-2.5 px-3"><input type="text" value="5:28 PM" aria-label="Maghrib Adhan" class="w-28 rounded-sm border border-warm-heritage-gold bg-pure-white px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                    <td class="py-2.5 pl-3"><input type="text" value="5:33 PM" aria-label="Maghrib Iqamah" class="w-28 rounded-sm border border-warm-heritage-gold bg-pure-white px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-headline text-label-lg text-light-on-surface">Isha</td>
+                    <td class="py-2 px-3"><input type="text" value="7:00 PM" aria-label="Isha Adhan" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                    <td class="py-2 pl-3"><input type="text" value="7:30 PM" aria-label="Isha Iqamah" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-headline text-label-lg text-light-on-surface">Jumu&#39;ah</td>
+                    <td class="py-2 px-3"><input type="text" value="1:15 PM" aria-label="Jumu&#39;ah Khutbah" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                    <td class="py-2 pl-3"><input type="text" value="1:30 PM" aria-label="Jumu&#39;ah Iqamah" class="w-28 rounded-sm border border-light-outline bg-light-surface px-2.5 py-1 font-mono text-mono-sm tabular-nums"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Maghrib Sanity Check Callout -->
+            <div class="p-2.5 rounded-md bg-emerald-tint border border-light-outline flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm text-deep-emerald-green tabular-nums" data-design-text-token="label-sm">
+                Validated: Iqamah (5:33 PM) is 5 min after Adhan (5:28 PM) · Prevents Broken Timings
+              </span>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-emerald-soft transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg">Sync All Surfaces</span>
+          </button>
+        </article>
+
+        <!-- Top Right Card: Live Lobby TV & Website Preview -->
+        <aside class="lg:col-span-5 bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+              Live Lobby TV &amp; Website Preview
+            </h2>
+
+            <!-- Crisp Mini Dark-Emerald Lobby TV Preview -->
+            <div class="bg-deep-emerald-tv text-pure-white rounded-lg border-2 border-deep-emerald-green p-gutter-md flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-emerald-soft pb-2">
+                <span class="font-headline text-label-lg text-pure-white">Masjid Al-Noor · Lobby TV #01</span>
+                <span class="font-mono text-mono-sm text-gold-tint tabular-nums">5:19 PM</span>
+              </div>
+              <p class="font-headline text-headline-md text-pure-white tabular-nums">
+                Maghrib Iqamah in <span class="text-warm-heritage-gold">14:00</span>
+              </p>
+              <div class="bg-deep-emerald-tv-surface border border-emerald-soft rounded-md p-2.5 flex items-center justify-between">
+                <span class="font-label text-label-sm text-gold-tint">Ramadan Iftar</span>
+                <span class="font-mono text-mono-sm text-emerald-tint tabular-nums">$18,450 / $25,000</span>
+              </div>
+            </div>
+
+            <!-- Status Pills -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-tint text-deep-emerald-green border border-light-outline font-label text-label-sm" data-design-text-token="label-sm">Public Website: Live (Zero Stale Flyers)</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold-tint text-gold-dark border border-light-outline font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Auto-Expiring Events: 3 Active</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-tint text-deep-emerald-green border border-light-outline font-label text-label-sm" data-design-text-token="label-sm">Lobby TV #01: Online</span>
+            </div>
+          </div>
+
+          <!-- Subtle Red-Bordered Quick Control -->
+          <div class="p-gutter-md rounded-md bg-alert-red-tint border border-alert-red-border flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-alert-red shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+              <span class="font-label text-label-md text-alert-red" data-design-text-token="label-md">Emergency Janazah Screen Override</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Emergency Janazah Screen Override" class="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-light-outline cursor-pointer">
+              <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-pure-white shadow-sm"></span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Bottom Full-Width Card: Incoming Public Bookings & Hall Calendar -->
+      <article class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            Incoming Public Bookings &amp; Hall Calendar — Conflict-Free
+          </h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Synced from masjidalnoor.org/bookings</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-subtle">
+          <div class="py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">
+              <strong class="font-semibold">Nikah Ceremony</strong> · Sat Dec 12 · 2:00 PM · Imam Kareem Available · $250 Deposit Paid
+            </p>
+            <button type="button" class="px-4 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-emerald-soft" data-design-text-token="label-sm">
+              Approve
+            </button>
+          </div>
+
+          <div class="py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">
+              <strong class="font-semibold">Main Community Hall Rental</strong> · Sun Dec 20 · 4 hrs · 150 Capacity · $450 Deposit Held
+            </p>
+            <button type="button" class="px-4 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-emerald-soft" data-design-text-token="label-sm">
+              Approve
+            </button>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">
+              <strong class="font-semibold">Private Imam Counseling</strong> · Thu Dec 10 · 4:30 PM · Confidential Slot
+            </p>
+            <span class="px-3 py-1 rounded-full bg-light-surface-muted text-light-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">
+              Confirmed
+            </span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+
+</body></html>

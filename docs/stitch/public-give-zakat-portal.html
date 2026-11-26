@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masjid Al-Noor — Online Giving &amp; Zakat Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald-green': '#14362D',
+        'deep-emerald-tv': '#0E2720',
+        'deep-emerald-tv-surface': '#15382E',
+        'warm-heritage-gold': '#B88746',
+        'soft-alabaster': '#F7F9F8',
+        'pure-white': '#FFFFFF',
+        'light-sage': '#D5E0DC',
+        'deep-charcoal': '#1D2926',
+        'soft-cream': '#FBF7F0',
+        'emerald-tint': '#EBF5F0',
+        'emerald-soft': '#2C4D43',
+        'gold-tint': '#F7EFE4',
+        'gold-dark': '#7F5619',
+        'apple-black': '#000000',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'alert-red': '#B91C1C',
+        'alert-red-tint': '#FEF2F2',
+        'alert-red-border': '#FECACA',
+        'light-primary': '#14362D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF5F0',
+        'light-on-primary-container': '#14362D',
+        'light-secondary': '#B88746',
+        'light-on-secondary': '#121E1B',
+        'light-secondary-container': '#FBF7F0',
+        'light-on-secondary-container': '#643F01',
+        'light-surface': '#F7F9F8',
+        'light-on-surface': '#1D2926',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1D2926',
+        'light-surface-muted': '#EEF2F0',
+        'light-on-surface-muted': '#3D4946',
+        'light-on-surface-variant': '#54615D',
+        'light-outline': '#D5E0DC',
+        'light-outline-subtle': '#E6ECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Website Header (Give Active) -->
+    <header class="sticky top-0 z-20 bg-light-surface-card border-b border-light-outline">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-warm-heritage-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mosque</span>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Masjid Al-Noor</span>
+        </div>
+
+        <nav aria-label="Primary website navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#prayer-times" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Prayer Times</a>
+          <a href="#events" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Events</a>
+          <a href="#bookings" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Bookings &amp; Programs</a>
+          <a href="#give" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Give</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#admin" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Admin Portal</a>
+          <button data-component-id="button-nav-donate" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-emerald-soft transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Donate</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Executive Giving Experience -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Trust Badge -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Online Giving &amp; Zakat Portal</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+            Direct, low-fee contributions with instant IRS-compliant receipts.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-tint text-deep-emerald-green border border-light-outline">
+          <span class="material-symbols-outlined text-title-md text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Verified 501(c)(3) · 100% Strict Fund Separation</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Giving Card -->
+        <section aria-label="Donation Checkout Form" class="lg:col-span-7 bg-light-surface-card border border-light-outline rounded-lg overflow-hidden shadow-sm">
+          <div class="h-1 bg-warm-heritage-gold w-full"></div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+
+            <!-- Segmented Frequency Toggle -->
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-light-surface-muted border border-light-outline-subtle">
+              <button type="button" class="py-2.5 px-4 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md shadow-sm" data-design-text-token="label-md">
+                One-Time Gift
+              </button>
+              <button type="button" class="py-2.5 px-4 rounded-sm text-light-on-surface-muted font-label text-label-md hover:text-light-on-surface" data-design-text-token="label-md">
+                Monthly Recurring
+              </button>
+            </div>
+
+            <!-- Fund Selector Cards -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Choose Designated Fund</span>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" class="p-3 rounded-md bg-emerald-tint border-2 border-warm-heritage-gold text-left flex flex-col gap-0.5">
+                  <span class="font-headline text-label-lg text-deep-emerald-green" data-design-text-token="label-lg">Zakat (Restricted)</span>
+                  <span class="font-body text-body-sm text-deep-emerald-green" data-design-text-token="body-sm">100% eligible local distribution</span>
+                </button>
+                <button type="button" class="p-3 rounded-md bg-light-surface border border-light-outline text-left flex flex-col gap-0.5 hover:border-light-primary">
+                  <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Sadaqah</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Community welfare &amp; meals</span>
+                </button>
+                <button type="button" class="p-3 rounded-md bg-light-surface border border-light-outline text-left flex flex-col gap-0.5 hover:border-light-primary">
+                  <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Masjid Operations</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Utilities, staff &amp; daily upkeep</span>
+                </button>
+                <button type="button" class="p-3 rounded-md bg-light-surface border border-light-outline text-left flex flex-col gap-0.5 hover:border-light-primary">
+                  <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Roof &amp; Building Fund</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Capital expansion &amp; solar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Amount Pills -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Gift Amount</span>
+              <div class="grid grid-cols-5 gap-2">
+                <button type="button" class="py-3 rounded-md bg-light-surface border border-light-outline font-headline text-title-md text-light-on-surface tabular-nums hover:border-light-primary">$50</button>
+                <button type="button" class="py-3 rounded-md bg-light-primary border-2 border-warm-heritage-gold font-headline text-title-md text-light-on-primary tabular-nums shadow-sm">$100</button>
+                <button type="button" class="py-3 rounded-md bg-light-surface border border-light-outline font-headline text-title-md text-light-on-surface tabular-nums hover:border-light-primary">$250</button>
+                <button type="button" class="py-3 rounded-md bg-light-surface border border-light-outline font-headline text-title-md text-light-on-surface tabular-nums hover:border-light-primary">$500</button>
+                <button type="button" class="py-3 rounded-md bg-light-surface border border-light-outline font-label text-label-md text-light-on-surface-variant hover:border-light-primary">Custom</button>
+              </div>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Payment Method</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" class="p-3 rounded-md bg-light-surface border border-light-outline text-left flex flex-col gap-1 hover:border-light-primary">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Card / Apple Pay</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2.2% Nonprofit Rate</span>
+                </button>
+                <button type="button" class="p-3 rounded-md bg-emerald-tint border-2 border-warm-heritage-gold text-left flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-deep-emerald-green" data-design-text-token="label-md">Bank Transfer / ACH</span>
+                    <span class="px-2 py-0.5 rounded-full bg-gold-tint text-gold-dark font-label text-label-sm" data-design-text-token="label-sm">Best for Large Zakat</span>
+                  </div>
+                  <span class="font-label text-label-sm text-deep-emerald-green tabular-nums" data-design-text-token="label-sm">Capped at $5</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Soft-Cream Fee Coverage Toggle ON -->
+            <label class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-soft-cream border border-light-outline cursor-pointer">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+                  Cover processing fee so Masjid Al-Noor keeps 100%
+                </span>
+                <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Nonprofit discounted rate applied</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Cover processing fee" class="relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent bg-light-primary">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-pure-white shadow-sm"></span>
+              </button>
+            </label>
+
+            <!-- Primary CTA -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-emerald-soft transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-lg">Complete Tax-Deductible Gift</span>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- Right Column: Live Fund Transparency + Donor Tax Portal -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+          <!-- Live Fund Transparency Card -->
+          <article class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Live Fund Transparency</h2>
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Audited Ledger</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span class="text-light-on-surface">Zakat (Restricted Pool)</span>
+                  <span class="text-light-primary tabular-nums">$14,200 / $18,000</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-muted overflow-hidden">
+                  <div class="h-full w-4/5 rounded-full bg-light-primary"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span class="text-light-on-surface">Roof &amp; Solar Campaign</span>
+                  <span class="text-gold-dark tabular-nums">$42,800 / $60,000</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-muted overflow-hidden">
+                  <div class="h-full w-3/4 rounded-full bg-warm-heritage-gold"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Donor Tax Portal Card -->
+          <article class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-md bg-emerald-tint text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Donor Tax Portal</h2>
+            </div>
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Need your annual 501(c)(3) tax receipt? Enter your phone number for an instant 1-tap text link — no password required.
+            </p>
+
+            <div class="flex gap-2">
+              <input type="tel" placeholder="(555) 234-8910" aria-label="Phone number for tax receipt" class="flex-1 rounded-md border border-light-outline bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+              <button type="button" class="px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-emerald-soft transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                Text Link
+              </button>
+            </div>
+          </article>
+
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

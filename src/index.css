@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-light-surface font-body text-light-on-surface antialiased;
+  }
+  button {
+    @apply font-label;
+  }
+}
+
+@layer components {
+  /* Product primitives — mirror the Stitch screens. Prefer these over ad-hoc classes. */
+  .card {
+    @apply rounded-lg border border-light-outline bg-light-surface-card shadow-card;
+  }
+  .card-accent {
+    @apply h-1 w-full bg-warm-heritage-gold;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn bg-light-primary text-light-on-primary hover:bg-emerald-soft;
+  }
+  .btn-secondary {
+    @apply btn border border-light-outline bg-light-surface-card text-light-on-surface hover:bg-light-surface-muted;
+  }
+  .btn-danger {
+    @apply btn bg-alert-red text-pure-white hover:bg-red-800;
+  }
+  .btn-sm {
+    @apply min-h-[34px] rounded-[10px] px-3 py-1.5 text-label-md;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-transparent px-2.5 py-1 font-label text-label-sm;
+  }
+  .pill-em {
+    @apply pill border-light-outline bg-emerald-tint text-deep-emerald-green;
+  }
+  .pill-gold {
+    @apply pill bg-gold-tint text-gold-dark;
+  }
+  .pill-muted {
+    @apply pill bg-light-surface-muted text-light-on-surface-muted;
+  }
+  .pill-ok {
+    @apply pill bg-success text-on-success;
+  }
+  .sync-dot {
+    @apply inline-block h-2 w-2 shrink-0 rounded-full bg-success animate-syncpulse;
+  }
+}

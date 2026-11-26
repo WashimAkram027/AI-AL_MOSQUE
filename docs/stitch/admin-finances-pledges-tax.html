@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MasjidOS — Finances, Pledge Recovery &amp; January Tax Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald-green': '#14362D',
+        'deep-emerald-tv': '#0E2720',
+        'deep-emerald-tv-surface': '#15382E',
+        'warm-heritage-gold': '#B88746',
+        'soft-alabaster': '#F7F9F8',
+        'pure-white': '#FFFFFF',
+        'light-sage': '#D5E0DC',
+        'deep-charcoal': '#1D2926',
+        'soft-cream': '#FBF7F0',
+        'emerald-tint': '#EBF5F0',
+        'emerald-soft': '#2C4D43',
+        'gold-tint': '#F7EFE4',
+        'gold-dark': '#7F5619',
+        'apple-black': '#000000',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'alert-red': '#B91C1C',
+        'alert-red-tint': '#FEF2F2',
+        'alert-red-border': '#FECACA',
+        'light-primary': '#14362D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF5F0',
+        'light-on-primary-container': '#14362D',
+        'light-secondary': '#B88746',
+        'light-on-secondary': '#121E1B',
+        'light-secondary-container': '#FBF7F0',
+        'light-on-secondary-container': '#643F01',
+        'light-surface': '#F7F9F8',
+        'light-on-surface': '#1D2926',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1D2926',
+        'light-surface-muted': '#EEF2F0',
+        'light-on-surface-muted': '#3D4946',
+        'light-on-surface-variant': '#54615D',
+        'light-outline': '#D5E0DC',
+        'light-outline-subtle': '#E6ECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Left Emerald Sidebar (Finances & Pledges Active) -->
+    <aside class="w-64 shrink-0 bg-light-primary text-light-on-primary p-gutter-md flex flex-col justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="w-8 h-8 rounded-md bg-deep-emerald-tv-surface border border-warm-heritage-gold flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-warm-heritage-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mosque</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-pure-white" data-design-text-token="title-md">MasjidOS</span>
+            <span class="font-label text-label-sm text-emerald-tint" data-design-text-token="label-sm">Masjid Al-Noor</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin OS Navigation" class="flex flex-col gap-1">
+          <a href="#operations-ai" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span>Operations AI</span>
+          </a>
+          <a href="#board-pulse" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>Board Pulse</span>
+          </a>
+          <a href="#households" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">family_restroom</span>
+            <span>Households &amp; Programs</span>
+          </a>
+          <a href="#finances" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-emerald-soft text-pure-white font-label text-label-md border-l-2 border-warm-heritage-gold" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md text-warm-heritage-gold" aria-hidden="true">account_balance</span>
+            <span>Finances &amp; Pledges</span>
+          </a>
+          <a href="#web-tv" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-emerald-tint hover:bg-emerald-soft font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tv</span>
+            <span>Website &amp; Lobby TV</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Node Indicator -->
+      <div class="px-3 py-2.5 rounded-md bg-deep-emerald-tv-surface border border-emerald-soft flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-tint shrink-0" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-emerald-tint" data-design-text-token="label-sm">In-House DB Synced</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg min-w-0">
+
+      <!-- Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Finances, Pledge Recovery &amp; January Tax Center
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-0.5" data-design-text-token="body-md">
+            Strict Zakat &amp; General Fund ledger · Zero hardware rental fees
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-tint text-deep-emerald-green border border-light-outline">
+          <span class="material-symbols-outlined text-label-md text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Treasurer View · Strict Fund Separation</span>
+        </span>
+      </header>
+
+      <!-- Top 4 KPI Cards -->
+      <section aria-label="Fund Totals and Fee Retention" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Zakat Fund (Restricted)</span>
+          <span class="font-display text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">$14,200</span>
+        </article>
+        <article class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sadaqah</span>
+          <span class="font-display text-display-lg text-gold-dark tabular-nums" data-design-text-token="display-lg">$8,950</span>
+        </article>
+        <article class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Operations</span>
+          <span class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">$11,400</span>
+        </article>
+        <article class="bg-emerald-tint border border-light-outline rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-deep-emerald-green" data-design-text-token="label-sm">Processing Fees Saved via Donor Cover</span>
+          <span class="font-display text-headline-lg text-deep-emerald-green tabular-nums" data-design-text-token="headline-lg">98.4% Retained</span>
+        </article>
+      </section>
+
+      <!-- Middle Row: Warm Pledge Recovery Queue + In-Person Giving Hardware Fleet -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Middle Left: Warm Pledge Recovery Queue -->
+        <article class="lg:col-span-7 bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">
+              Annual Gala Pledges — $4,200 Remaining (19 of 24 Fulfilled via SMS)
+            </h2>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-subtle">
+                  <th class="py-2.5 pr-3 font-label text-label-sm text-light-on-surface-variant uppercase">Household</th>
+                  <th class="py-2.5 px-3 font-label text-label-sm text-light-on-surface-variant uppercase">Pledge</th>
+                  <th class="py-2.5 px-3 font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                  <th class="py-2.5 pl-3 text-right font-label text-label-sm text-light-on-surface-variant uppercase">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-subtle">
+                <tr>
+                  <td class="py-3 pr-3 font-headline text-label-lg text-light-on-surface">Farooq Household</td>
+                  <td class="py-3 px-3 font-headline text-label-lg text-light-on-surface tabular-nums">$2,000</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full bg-gold-tint text-gold-dark font-label text-label-sm">Friendly 4-Month Split Offered</span></td>
+                  <td class="py-3 pl-3 text-right"><button type="button" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">Send Polite Follow-Up</button></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-headline text-label-lg text-light-on-surface">Malik Household</td>
+                  <td class="py-3 px-3 font-headline text-label-lg text-light-on-surface tabular-nums">$1,200</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full bg-emerald-tint text-deep-emerald-green font-label text-label-sm">1-Tap Link Sent</span></td>
+                  <td class="py-3 pl-3 text-right"><button type="button" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">Send Polite Follow-Up</button></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-headline text-label-lg text-light-on-surface">Qureshi Household</td>
+                  <td class="py-3 px-3 font-headline text-label-lg text-light-on-surface tabular-nums">$1,000</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full bg-light-surface-muted text-light-on-surface-muted font-label text-label-sm">Scheduled Reminder Fri</span></td>
+                  <td class="py-3 pl-3 text-right"><button type="button" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">Send Polite Follow-Up</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Middle Right: In-Person Giving Hardware Fleet -->
+        <article class="lg:col-span-5 bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">In-Person Giving Hardware Fleet</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-tint text-deep-emerald-green font-label text-label-sm" data-design-text-token="label-sm">Zero Monthly Rental</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="p-3 rounded-md bg-light-surface border border-light-outline-subtle flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">contactless</span>
+              <p class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">
+                <strong class="font-semibold">6 Passive NFC Wall Plaques</strong> (Exits &amp; Shoe Racks) · $1,840 this week
+              </p>
+            </div>
+            <div class="p-3 rounded-md bg-light-surface border border-light-outline-subtle flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">smartphone</span>
+              <p class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">
+                <strong class="font-semibold">4 Committee Tap-to-Pay Phones</strong> · $920 at Jumu&#39;ah
+              </p>
+            </div>
+            <div class="p-3 rounded-md bg-light-surface border border-light-outline-subtle flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">point_of_sale</span>
+              <p class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">
+                <strong class="font-semibold">1 Lobby Wall Terminal (S700)</strong> · Online · $610 this week
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom Highlight Banner: Zero-Headache Tax Season -->
+      <article class="bg-light-surface-card border-2 border-warm-heritage-gold rounded-lg p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-gold-tint text-gold-dark flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-gold-dark uppercase" data-design-text-token="label-sm">Zero-Headache Tax Season</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+              2026 Annual 501(c)(3) Donor Tax Statements Ready
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              312 households verified · Separate Zakat &amp; General fund totals · IRS-compliant PDFs ready for January delivery.
+            </p>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-emerald-soft transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg">Preview &amp; Send All Annual Statements</span>
+        </button>
+      </article>
+
+    </main>
+  </div>
+
+
+</body></html>

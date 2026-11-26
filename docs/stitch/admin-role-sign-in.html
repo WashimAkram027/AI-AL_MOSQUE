@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MasjidOS — Role Sign-In &amp; In-House Sync Gate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald-green': '#14362D',
+        'deep-emerald-tv': '#0E2720',
+        'deep-emerald-tv-surface': '#15382E',
+        'warm-heritage-gold': '#B88746',
+        'soft-alabaster': '#F7F9F8',
+        'pure-white': '#FFFFFF',
+        'light-sage': '#D5E0DC',
+        'deep-charcoal': '#1D2926',
+        'soft-cream': '#FBF7F0',
+        'emerald-tint': '#EBF5F0',
+        'emerald-soft': '#2C4D43',
+        'gold-tint': '#F7EFE4',
+        'gold-dark': '#7F5619',
+        'apple-black': '#000000',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'alert-red': '#B91C1C',
+        'alert-red-tint': '#FEF2F2',
+        'alert-red-border': '#FECACA',
+        'light-primary': '#14362D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF5F0',
+        'light-on-primary-container': '#14362D',
+        'light-secondary': '#B88746',
+        'light-on-secondary': '#121E1B',
+        'light-secondary-container': '#FBF7F0',
+        'light-on-secondary-container': '#643F01',
+        'light-surface': '#F7F9F8',
+        'light-on-surface': '#1D2926',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1D2926',
+        'light-surface-muted': '#EEF2F0',
+        'light-on-surface-muted': '#3D4946',
+        'light-on-surface-variant': '#54615D',
+        'light-outline': '#D5E0DC',
+        'light-outline-subtle': '#E6ECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Side: Deep Emerald Brand Panel -->
+    <aside class="lg:col-span-5 bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-deep-emerald-tv-surface border border-warm-heritage-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-warm-heritage-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mosque</span>
+        </div>
+        <span class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">Masjid Al-Noor</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md text-gold-tint uppercase" data-design-text-token="label-md">MasjidOS · 24/7 Digital Operations Manager</span>
+        <h1 class="font-display text-display-lg text-pure-white text-balance" data-design-text-token="display-lg">
+          Your Database. Your Masjid. Zero Dashboards to Learn.
+        </h1>
+        <p class="font-body text-body-lg text-emerald-tint text-pretty" data-design-text-token="body-lg">
+          Run events, household outreach, strict Zakat accounting, and live Lobby TV displays from a single command layer.
+        </p>
+      </div>
+
+      <!-- Sleek Translucent Hardware Trust Card -->
+      <div class="bg-deep-emerald-tv-surface border border-emerald-soft rounded-lg p-gutter-md flex flex-col gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-tint shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-pure-white" data-design-text-token="label-md">Masjid Office Node: Online</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-warm-heritage-gold shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-gold-tint" data-design-text-token="label-md">Hybrid Always-On Public Layer: Active</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-label-lg text-emerald-tint shrink-0" aria-hidden="true">lock</span>
+          <span class="font-label text-label-md text-emerald-tint" data-design-text-token="label-md">Zero Cloud Lock-In · Full Local Sovereignty</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Side: Role Selection Gate -->
+    <main class="lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg max-w-2xl mx-auto w-full">
+      <div class="flex-1 flex flex-col justify-center gap-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Select Demo Role to Enter Masjid Al-Noor OS
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+            Role-based permissions enforce strict Zakat confidentiality and operational guardrails.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Persona 1: Imam Kareem -->
+          <button type="button" class="w-full text-left bg-light-surface-card border-2 border-warm-heritage-gold rounded-lg p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md cursor-pointer hover:bg-soft-cream transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md shrink-0">IK</div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Imam Kareem · Admin &amp; Operations</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Full AI command, events, Janazah broadcasts, website sync
+                </p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-primary mt-1 shrink-0" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <!-- Persona 2: Sister Fatima -->
+          <button type="button" class="w-full text-left bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-gold-tint text-gold-dark border border-light-outline flex items-center justify-center font-headline text-title-md shrink-0">SF</div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sister Fatima · Board Treasurer</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Strict fund ledger, pledge recovery, January tax statements, confidential Zakat access
+                </p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant mt-1 shrink-0" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <!-- Persona 3: Brother Bilal -->
+          <button type="button" class="w-full text-left bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-emerald-tint text-deep-emerald-green border border-light-outline flex items-center justify-center font-headline text-title-md shrink-0">BB</div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Brother Bilal · Volunteer &amp; Program Coordinator</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Text RSVPs, volunteer mobilization, Quran school turnout — Zakat files hidden
+                </p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant mt-1 shrink-0" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Quick-Link Bar -->
+      <footer class="border-t border-light-outline pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#public-website" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+          <span>Open Public Website</span>
+        </a>
+        <a href="#lobby-tv" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tv</span>
+          <span>Launch Lobby TV Mode</span>
+        </a>
+      </footer>
+    </main>
+
+  </div>
+
+
+</body></html>
